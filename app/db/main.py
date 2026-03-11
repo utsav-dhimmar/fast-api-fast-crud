@@ -7,11 +7,9 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from app.core.config import settings
-from app.models.models import Base
+from app.models.items import Base
 
-engine = create_async_engine(
-    url=settings.DATABASE_URL, echo=settings.ENV == "dev"
-)
+engine = create_async_engine(url=settings.DATABASE_URL, echo=settings.ENV == "dev")
 
 
 async_session_maker = async_sessionmaker(engine)
