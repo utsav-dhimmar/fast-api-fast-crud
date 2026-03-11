@@ -9,7 +9,9 @@ from sqlalchemy.ext.asyncio import (
 from app.core.config import settings
 from app.models.models import Base
 
-engine = create_async_engine(url=settings.DATABASE_URL, echo=settings.ENV == "dev")
+engine = create_async_engine(
+    url=settings.DATABASE_URL, echo=settings.ENV == "dev"
+)
 
 
 async_session_maker = async_sessionmaker(engine)
@@ -22,5 +24,4 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 
 async def init_db():
     async with engine.begin() as conn:
-        # await conn.execute(text("PRAGMA journal_mode=WAL;"))
         await conn.run_sync(Base.metadata.create_all)
